@@ -1,8 +1,15 @@
 import 'package:app_fire/screens/guardarScreen.dart';
 import 'package:app_fire/screens/loginScreen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+Future<void> main() async {
+  
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+  options: DefaultFirebaseOptions.currentPlatform,
+);
   runApp(const AppFire());
 }
 
@@ -13,7 +20,7 @@ class AppFire extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
 
-      initialRoute: '/',
+      initialRoute: '/guardar',
 
       routes: {
         '/': (context)=> LoginScreen(),
