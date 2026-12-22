@@ -1,10 +1,20 @@
 import 'package:app_fire/screens/guardarScreen.dart';
 import 'package:app_fire/screens/loginScreen.dart';
+import 'package:app_fire/screens/registroScreen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+Future<void> main() async {
+  
+  await Supabase.initialize(
+    url: 'https://avwrqwsnngvclonxduum.supabase.co',
+    publishableKey: 'sb_publishable_uhYq44PJ6PY7HXAknX2bkQ_pwFGnJht',
+  );
+
   runApp(const AppFire());
 }
+
+final supabase = Supabase.instance.client;
 
 class AppFire extends StatelessWidget {
   const AppFire({super.key});
@@ -17,7 +27,9 @@ class AppFire extends StatelessWidget {
 
       routes: {
         '/': (context)=> LoginScreen(),
+        '/login': (context)=> LoginScreen(),
         '/guardar': (context)=> GuardarScreen(),
+        '/registro': (context)=> RegistroScreen(),
       },
     );
 
