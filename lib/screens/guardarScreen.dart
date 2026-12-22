@@ -35,8 +35,7 @@ Widget formularioG() {
 }
 
 Future<void> guardar( id,  nombre,  peso) async {
-  final DatabaseReference ref =
-      FirebaseDatabase.instance.ref('dinosaurios/$id');
+  final DatabaseReference ref = FirebaseDatabase.instance.ref('dinosaurios/$id');
 
   await ref.set({
     'nombre': nombre,
