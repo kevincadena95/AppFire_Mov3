@@ -12,11 +12,11 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(), body: formulario());
+    return Scaffold(appBar: AppBar(), body: formulario(context));
   }
 }
 
-Widget formulario() {
+Widget formulario(context) {
   TextEditingController correo = TextEditingController();
   TextEditingController contrasenia = TextEditingController();
 
@@ -25,7 +25,7 @@ Widget formulario() {
       TextField(controller: correo),
       TextField(controller: contrasenia),
 
-      FilledButton(onPressed: () {}, child: Text("Login")),
+      FilledButton(onPressed: ()=>login(correo.text, contrasenia.text, context), child: Text("Login")),
     ],
   );
 }

@@ -27,7 +27,6 @@ class AppFire extends StatelessWidget {
 
       routes: {
         '/': (context)=> LoginScreen(),
-        '/login': (context)=> LoginScreen(),
         '/guardar': (context)=> GuardarScreen(),
         '/registro': (context)=> RegistroScreen(),
       },
