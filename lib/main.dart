@@ -1,4 +1,5 @@
 import 'package:app_fire/screens/guardarScreen.dart';
+import 'package:app_fire/screens/listarScreen.dart';
 import 'package:app_fire/screens/loginScreen.dart';
 import 'package:app_fire/screens/registroScreen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,12 +24,13 @@ class AppFire extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
 
-      initialRoute: '/',
+      initialRoute: '/leer',
 
       routes: {
         '/': (context)=> LoginScreen(),
         '/guardar': (context)=> GuardarScreen(),
         '/registro': (context)=> RegistroScreen(),
+        '/leer': (context)=> ListarScreen(),
       },
     );
 
